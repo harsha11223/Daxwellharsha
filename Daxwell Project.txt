@@ -1,0 +1,141 @@
+Daxwell Project:
+
+Imported  required libraries such as  pandas, numpy, matplotlib. pyplot, seaborn, plotly.express, sklearn.cluster, sklearn.prepocessing, sklearn. decomposition,  seaborn-v0_8-whitegrid.
+
+Here we use numpy, pandas for data analysis, matplotlib, seaborn, plotly for visualization and KMeans, Scaling, PCA for Machine learning.
+
+StandardScaler  is used for before clustering or PCA (principal component analysis).
+it is a tool that standardizes your data. like rescales features.
+
+
+PCA--It is technique used to reduce the numbe of features in data.
+
+
+I load data file(csv) in to DataFrame, perfome shape, shows column names,Dtypes,missing values, basic describe,preview data with head().
+
+Checking memory usage,
+converting Date column into date.
+print("Duplicate Rows:", df.duplicated().sum())----> Check Duplicates
+showing unique values per column---> [for col in df.columns:
+    print(f"{col}: {df[col].nunique()}")]
+
+
+i will explain the code here :
+I am copying full file into sales_data.
+here if we do any changes it will not effect the the original file.
+
+creating separate colomns for date column such as 2024-01-15  such as 2024 year, 1  month,  1 quarter, Day_of_week mandoy=0 , Tuesday =1,saturday=5.
+
+
+
+in this i am defining class. class is nothing but it is blueprint of objects.it contains variables and functions. 
+
+
+
+Example:
+class Information → Car design blueprint
+
+info = Information() → A real car built from that blueprint
+
+info.sales_data() → Pressing a button in that specific car.
+
+
+In the 6 execution of code.it perform  sales aggregation and visualization using pandas, matplotlib and seaborn.
+
+
+we are grouping country and total net_sales per country by ascending(highest to lowest).
+
+making plot diagrams such xaxis refering country and yaxis refering total sales.
+
+
+same way group by category and total net_sales per category by descending(lowest to highest)
+
+
+same way group by product and total net_sales per category by descending(highest to lowest)
+
+
+in the execution of 7,
+doing line plot 
+grouping year,month with net_sales
+same way ploting year,quater,county with net_sales.
+in third graph group by day_name and net_scales.
+
+in the execution of 8,
+I done using heatmap,
+
+here wecreates a pivot table from the sales_data DataFrame to summarize total net sales by country and product category. It groups the data by country as rows and category as columns. The values parameter specifies that the net_sales column should be aggregated, and the aggregation function used is sum, meaning it calculates the total sales amount for each country–category combination.
+
+
+here we mentioning annot=true menans numbers inside each cell.
+fmt='.0f'  no decimal places
+cmap='YIGnBu' yellow green blue
+
+
+darker color states higher sales,
+lighter color states lower sales,
+
+
+
+in the execution of 9,
+this code perform customer segmentation using k-means clustering  with supplier_id.
+we are group by store_id,net_sales and sku_id.
+now each row represets one customer.
+we need to rename every colom right now such as customers, num_orders, total_sales, num_products.
+we are calculating average order value.
+next we selecting some features for clustering such as Num_orders, total_sales, num_products, avg_order_value.
+
+simply we can say K-means is distance based Euclidean distance.
+
+example :
+convert each feature to:
+total sales in thousands,
+num_orders in tens.
+
+
+i have used WCC==WCSS stands for Within-Cluster Sum of Squares, and it is a metric used in clustering, especially in the K-Means algorithm, to measure how compact the clusters are.
+In simple terms, it measures how close the data points in a cluster are to each other.
+
+StandardScaler standardizes (scales) the data.
+
+It transforms each feature so that:
+
+Mean = 0
+
+Standard Deviation = 1
+
+
+
+==============================================
+In the Daxwell Project, I first imported the required libraries such as pandas, numpy, matplotlib.pyplot, seaborn, plotly.express, sklearn.cluster, sklearn.preprocessing, sklearn.decomposition, and seaborn-v0_8-whitegrid. Pandas and NumPy were used for data manipulation and numerical analysis. Matplotlib, Seaborn, and Plotly were used for data visualization. For machine learning tasks, I used KMeans for clustering, StandardScaler for feature scaling, and PCA (Principal Component Analysis) for dimensionality reduction.
+
+StandardScaler is used before performing clustering or PCA because it standardizes the data. It rescales the features so that each feature has a mean of zero and a standard deviation of one. This ensures that all features contribute equally to the model, especially since K-Means clustering is based on Euclidean distance.
+
+PCA, which stands for Principal Component Analysis, is a technique used to reduce the number of features in a dataset while preserving as much important information as possible. It helps simplify complex datasets and improves computational efficiency.
+
+Next, I loaded the CSV data file into a pandas DataFrame. After loading the data, I examined the shape of the dataset to understand the number of rows and columns. I displayed column names, checked data types, identified missing values, reviewed basic statistics using the describe() function, and previewed the first few rows using the head() function. I also checked memory usage to understand how much memory the dataset was consuming.
+
+I converted the Date column into datetime format to enable time-based analysis. I checked for duplicate rows using df.duplicated().sum() and printed the count of duplicate records. I also displayed the number of unique values in each column using a loop that iterates through all columns.
+
+To avoid modifying the original dataset, I created a copy of the full file into a new DataFrame called sales_data. This ensures that any transformations or changes will not affect the original dataset.
+
+From the Date column, for example 2024-01-15, I extracted additional columns such as Year (2024), Month (1), Quarter (1), and Day_of_Week. In the Day_of_Week column, Monday is represented as 0, Tuesday as 1, and Saturday as 5. This helps in performing time-based sales analysis.
+
+I also demonstrated the concept of a class in Python. A class is a blueprint for creating objects and contains variables and functions. For example, class Information can be compared to a car design blueprint, info = Information() represents a real car built from that blueprint, and info.sales_data() represents pressing a button in that specific car.
+
+In execution 6, I performed sales aggregation and visualization using pandas, matplotlib, and seaborn. I grouped the data by country and calculated the total net_sales for each country, sorting the results from highest to lowest. I created bar plots where the x-axis represents the country and the y-axis represents total sales. Similarly, I grouped by category and calculated total net_sales per category, sorting in descending order. I also grouped by product and calculated total net_sales per product to identify the top-performing products.
+
+In execution 7, I created line plots to analyze trends over time. I grouped data by Year and Month with net_sales to visualize monthly trends. I also grouped by Year and Quarter to analyze quarterly performance. Additionally, I grouped by day_name with net_sales to understand which days generated higher sales.
+
+In execution 8, I created a heatmap for better visualization of category performance by country. I created a pivot table from the sales_data DataFrame to summarize total net sales by country and product category. In this pivot table, rows represent countries, columns represent categories, and the values are the sum of net_sales. In the heatmap, annot=True displays the numerical values inside each cell, fmt='.0f' removes decimal places, and cmap='YlGnBu' represents a yellow-green-blue color scheme. Darker colors indicate higher sales, while lighter colors indicate lower sales.
+
+In execution 9, I performed customer segmentation using K-Means clustering with supplier_id as a proxy for customer identification. I grouped the data by supplier_id and calculated metrics such as number of unique store_id values (as a proxy for number of orders), total net_sales, and number of unique sku_id values (number of products purchased). Each row now represents one customer. I renamed the columns to Customer, Num_Orders, Total_Sales, and Num_Products for clarity. I then calculated Average Order Value by dividing Total_Sales by Num_Orders.
+
+For clustering, I selected features such as Num_Orders, Total_Sales, Num_Products, and Avg_Order_Value. Since K-Means is based on Euclidean distance, scaling is necessary. For example, Total_Sales may be in thousands while Num_Orders may be in tens, so without scaling, larger values would dominate the clustering process.
+
+I used WCSS, which stands for Within-Cluster Sum of Squares. WCSS is a metric used in clustering, especially in the K-Means algorithm, to measure how compact the clusters are. It calculates the total squared distance between each data point and its cluster centroid. In simple terms, it measures how close the data points in a cluster are to each other. Lower WCSS values indicate tighter and better-formed clusters.
+
+StandardScaler standardizes the data by transforming each feature so that the mean becomes zero and the standard deviation becomes one. This ensures fair comparison between features and improves clustering performance.
+
+Overall, the Daxwell Project includes data preprocessing, exploratory data analysis, visualization, and customer segmentation using machine learning techniques to extract meaningful business insights.
+
+
